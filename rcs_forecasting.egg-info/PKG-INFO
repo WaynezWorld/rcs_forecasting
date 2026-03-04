@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: rcs-forecasting
+Version: 0.1.0
+Summary: RCS forecasting module (rct_forecast.forecasting)
+Requires-Python: >=3.10
+Requires-Dist: pandas>=1.5
+Requires-Dist: numpy>=1.24
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: scikit-learn>=1.3

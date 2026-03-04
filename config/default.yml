@@ -1,0 +1,99 @@
+# Forecasting module config — used by run_forecasting.py
+# Only the sections needed for the forecasting pipeline.
+
+# Data source column names (must match your input CSV headers)
+data_source:
+  key_columns:
+    - "Profit Center"
+  amount_column: "Actual"
+  date_column: "Year Period"
+  date_format: "year_period"
+
+# Forecasting settings
+forecasting:
+  model_type: "xgboost"           # xgboost | lightgbm | random_forest | linear | prophet
+  segment_level: "company"        # company | rollup_shop
+  forecast_horizon: 12            # months ahead to forecast
+  forecast_start: "current_month"
+  backtest_months: 12
+  validation_months: 3
+  backtest_cutoff_month: null     # YYYY-MM-01 for deterministic split; null = max(date)+1month
+  aggregate_to_date: true
+  use_log_transform: true
+  log_transform_offset: 0
+  outlier_handling:
+    enabled: true
+    method: "iqr"
+    factor: 3.0
+  test_size: 0.2
+  validation_split: 0.1
+
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    objective: "reg:squarederror"
+
+  lightgbm:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.05
+    num_leaves: 31
+
+  segment_tuning:
+    enabled: false
+    small_threshold: 30
+    medium_threshold: 48
+    small:
+      n_estimators: 100
+      max_depth: 3
+      learning_rate: 0.08
+      reg_alpha: 1.0
+      reg_lambda: 5.0
+      min_child_weight: 5
+    medium:
+      n_estimators: 200
+      max_depth: 4
+      learning_rate: 0.06
+      reg_alpha: 0.5
+      reg_lambda: 2.0
+    large: {}
+
+  # Daily disaggregation (top-down shape allocation)
+  daily_enabled: false
+  as_of_date: "auto"
+  posting_lag_days: 2
+  backtest_as_of_day_offsets: [3, 7, 10, 14, 21, 28]
+  backtest_strategies: ["fixed", "mtd_ratio", "blend"]
+  daily_allocation:
+    method: "shape_topdown"
+    history_years: 3
+    min_history_months: 18
+    weight_model: "dow_dom_moy"
+    negative_handling_for_weights: "clip_to_zero"
+    smoothing_epsilon: 1.0e-6
+    fallback:
+      - "dow"
+      - "uniform"
+  current_month_total:
+    strategy: "blend"
+    blend_alpha: 0.5
+    min_expected_share: 0.10
+    max_multiplier: 1.5
+    allow_negative_totals: true
+    strategy_early_cutoff_days: 5
+    strategy_min_share_for_blend: 0.15
+
+  model_save_path: "models/"
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/rct_forecast.log"
+
+# Output
+output:
+  results_path: "results/"

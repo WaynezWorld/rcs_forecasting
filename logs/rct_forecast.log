@@ -1,0 +1,11 @@
+2026-03-03 11:21:46,886 - rct_forecast - INFO - Logging setup complete. Level: INFO, File: logs/rct_forecast.log
+2026-03-03 11:21:46,888 - rct_forecast - INFO - Forecasting Script
+2026-03-03 11:21:46,888 - rct_forecast - INFO -   Config : config/default.yml
+2026-03-03 11:21:46,890 - rct_forecast - INFO -   Input  : path\to\engineered.csv
+2026-03-03 11:21:46,890 - rct_forecast.config.config_manager - INFO - Configuration updated
+2026-03-03 11:21:46,890 - rct_forecast - ERROR - Input file not found: path\to\engineered.csv
+2026-03-03 11:21:51,104 - rct_forecast - INFO - Logging setup complete. Level: INFO, File: logs/rct_forecast.log
+2026-03-03 11:21:51,104 - rct_forecast - INFO - Forecasting Script
+2026-03-03 11:21:51,105 - rct_forecast - INFO -   Config : config/default.yml
+2026-03-03 11:21:51,105 - rct_forecast - INFO -   Input  : path\to\engineered.csv
+2026-03-03 11:21:51,106 - rct_forecast - ERROR - Input file not found: path\to\engineered.csv
